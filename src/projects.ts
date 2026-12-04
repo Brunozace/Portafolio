@@ -71,31 +71,26 @@ export const projects: Project[] = [
   },
   {
     id: "devpilots",
-    title: "DevPilots",
+    title: "DevPilot 2026",
     category: "Academic group project",
     description:
-      "A modular developer workspace for project drafts and code review.",
-    stack: ["GraphQL", "React", "Apollo Gateway", "Module Federation", "Vite"],
+      "An AI code-review workspace that checks implementation drafts against a team’s coding guidelines.",
+    stack: ["LangGraph", "FAISS", "GraphQL", "React", "Apollo Gateway", "Module Federation", "MongoDB", "Zod"],
     context:
-      "A developer workspace needs shared sign-in and project context across independently delivered features.",
-    role: "On the academic team, I developed micro-frontends, integrated GraphQL services and contributed to retrieval-augmented code review.",
+      "Developers need to know which guideline supports a review comment. In this COMP308 lab, a reviewer selects a versioned draft and can trace suggestions back to the internal documents used to generate them.",
+    role:
+      "On the academic team, I developed micro-frontends, integrated GraphQL services and contributed to the retrieval-augmented code-review workflow.",
     challenge:
-      "The shell needs to load separate interfaces while maintaining shared session state. It owns Apollo Client and routing, and loads project and review remotes through Module Federation.",
+      "An initial search can return weak evidence. The LangGraph workflow evaluates the guideline passages retrieved by FAISS and retries when evidence is weak and attempts remain. It checks citation IDs against the retrieved passages. A second model pass examines the review for unsupported claims and adjusts its confidence.",
     result:
-      "The later milestone connects draft selection to a retrieval-backed review service. Its interface displays structured findings, citations and review history.",
+      "The review screen presents findings by severity alongside suggestions, citations, confidence and reflection notes. MongoDB stores reviews so the team can revisit feedback on a draft.",
     limits:
-      "The screenshots show the earlier shell milestone. The source link opens the later AI review branch. Live model output and deployment have not been independently tested.",
-    flow: [
-      "Draft selection",
-      "Apollo Gateway",
-      "Retrieve context",
-      "Generate review",
-    ],
-    repo:
-      gh + "Group1_Bruno_Alex_COMP308Lab3/tree/Group1_Alex_Bruno_COMP308_Lab4",
+      "The gallery shows the lab’s pipeline diagram and local sign-in screen. A live model-backed review requires a configured provider and running backend services.",
+    flow: ["Select a draft", "Retrieve guidelines", "Check evidence and retry", "Generate cited review", "Reflect and save"],
+    repo: "https://github.com/rdsingh120/EvelynHuang_COMP308Lab4/tree/a7309d45489e7d1b948aa29e9ba63d92b0d48577",
     images: [
-      ["devpilots", "DevPilots shell homepage from the academic milestone"],
-      ["devpilots-auth", "DevPilots login and registration entry point"],
+      ["devpilots", "Lab 4 AI review pipeline, including evidence checks, retries and reflection"],
+      ["devpilots-auth", "DevPilots sign-in screen from the Lab 4 React shell"],
     ],
   },
   {

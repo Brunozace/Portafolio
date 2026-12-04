@@ -809,3 +809,13 @@ footer a {
     padding-inline: 9px;
   }
 }
+
+.about-portrait {
+  display: block;
+  width: clamp(7rem, 12vw, 9rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1.25rem;
+}

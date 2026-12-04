@@ -25,6 +25,12 @@ import {
 import { projects, type Project } from "./projects";
 import "./style.css";
 
+const portrait = import.meta.glob<string>("./perfillinkdn.jpg", {
+  eager: true,
+  import: "default",
+  query: "?url",
+})["./perfillinkdn.jpg"];
+
 const github = "https://github.com/Brunozace";
 const email = "brunosanchezacevedo@gmail.com";
 const resumes = [
@@ -311,6 +317,16 @@ function Home() {
       <section id="about" className="lightband">
         <div className="section wrap about">
           <div>
+            {portrait && (
+              <img
+                className="about-portrait"
+                src={portrait}
+                alt="Bruno Sánchez Acevedo"
+                width="144"
+                height="144"
+                loading="lazy"
+              />
+            )}
             <Eyebrow>Background</Eyebrow>
             <h2>
               About Bruno<span>.</span>
